@@ -8,6 +8,8 @@ service Auth {
    rpc Register (RegisterRequest) returns (RegisterResponse); 
    rpc Login (LoginRequest) returns (LoginResponse);
    rpc IsAdmin (IsAdminRequest) returns (IsAdminResponse);
+   rpc UpToAdmin (UpToAdminRequest) returns (UpToAdminResponse);
+   rpc DownToUser (DownToUserRequest) returns (DownToUserResponse);
 }
 
 message RegisterRequest {
@@ -33,5 +35,21 @@ message IsAdminRequest {
 }
 
 message IsAdminResponse {
-    bool  is_admin = 1;
+    bool is_admin = 1;
+}
+
+message UpToAdminRequest {
+    int64 user_id = 1;
+}
+
+message UpToAdminResponse {
+    bool is_up_to_admin = 1;
+}
+
+message DownToUserRequest {
+    int64 user_id = 1;
+}
+
+message DownToUserResponse {
+    bool is_down_to_user = 1;
 }
